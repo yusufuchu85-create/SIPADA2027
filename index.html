@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SIPANDA Online</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+
+<body>
+  <div id="auth" class="auth-wrap">
+    <section class="auth-card">
+      <div class="logo">📘</div>
+      <h1>SIPANDA</h1>
+      <b>Sistem Administrasi Pengawas Sekolah</b>
+      <p class="muted">Portal administrasi pengawasan sekolah berbasis akun.</p>
+      <div class="tabs">
+        <button class="tab active" id="tabLogin" onclick="showAuth('login')">Masuk</button>
+        <button class="tab" id="tabRegister" onclick="showAuth('register')">Registrasi</button>
+      </div>
+      <form id="loginForm" onsubmit="login(event)">
+        <label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
+        <label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+        <button class="btn primary wide">Masuk</button>
+        <button type="button" class="linkbtn" onclick="resetPassword()">Lupa password?</button>
+      </form>
+      <form id="registerForm" class="hide" onsubmit="register(event)">
+        <div class="formgrid">
+          <label>Nama lengkap<input id="regName" required></label>
+          <label>NIP/NUPTK<input id="regNip"></label>
+          <label>Email aktif<input id="regEmail" type="email" required></label>
+          <label>Nomor HP<input id="regPhone" required></label>
+          <label>Provinsi/Kabupaten/Kota<input id="regRegion" required></label>
+          <label>Instansi/Unit kerja<input id="regInstitution" required></label>
+          <label>Jabatan
+            <select id="regPosition">
+              <option>Pengawas Sekolah</option>
+              <option>Calon Pengawas Sekolah</option>
+              <option>Admin Instansi</option>
+            </select>
+          </label>
+          <label>Password (min. 8 karakter)<input id="regPassword" type="password" minlength="8" required></label>
+        </div>
+        <button class="btn primary wide">Kirim Pendaftaran</button>
+        <p class="tiny muted">Pendaftaran akan berstatus menunggu verifikasi Super Admin. Jangan gunakan password yang
+          sama dengan akun penting lainnya.</p>
+      </form>
+      <div id="authMsg" class="message hide"></div>
+    </section>
+  </div>
+
+  <div id="statusScreen" class="auth-wrap hide">
+    <section class="auth-card">
+      <div class="logo">⏳</div>
+      <h2 id="statusTitle">Pendaftaran menunggu verifikasi</h2>
+      <p id="statusText" class="muted"></p>
+      <button class="btn secondary wide" onclick="logout()">Keluar</button>
+    </section>
+  </div>
+
+  <div id="app" class="hide">
+    <header class="top">
+      <div class="toprow">
+        <div class="avatar">SP</div>
+        <div class="brand">
+          <small>Sistem Administrasi</small>
+          <b id="welcomeName">SIPANDA Online</b>
+        </div>
+        <div class="topactions">
+          <span id="roleBadge" class="role">PENGAWAS</span>
+          <button class="btn secondary" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+      <div class="summary">
+        <div>
+          <small>Ruang kerja pengawasan</small>
+          <h2 id="headline">Dashboard</h2>
+          <small id="subline">Data tersimpan online</small>
+        </div>
+        <button class="btn primary" onclick="loadCurrent()">↻ Muat ulang</button>
+      </div>
+    </header>
+    <section class="section" id="quickStats"></section>
+    <main class="content">
+      <div class="sectionhead">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div id="pageActions"></div>
+      </div>
+      <div id="pageContent"></div>
+    </main>
+    <nav class="bottom" id="nav"></nav>
+  </div>
+
+  <div id="modal" class="modal hide">
+    <div class="dialog">
+      <h3 id="modalTitle">Tambah Data</h3>
+      <form id="recordForm" onsubmit="saveRecord(event)">
+        <div id="recordFields" class="formgrid"></div>
+        <div class="actions">
+          <button type="button" class="btn secondary" onclick="closeModal()">Batal</button>
+          <button class="btn primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+
+
+  <script src="app.js"></script>
+</body>
+
+</html>
